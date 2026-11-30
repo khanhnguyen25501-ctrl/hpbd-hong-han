@@ -581,7 +581,7 @@
             </button>
 
             <!-- Customize Modal Toggle -->
-            <button id="btn-customize" class="glass-pill w-9 h-9 rounded-full flex items-center justify-center text-pink-200 cursor-pointer" title="Tùy chỉnh lời chúc & ảnh">
+            <button id="btn-customize" class="glass-pill w-9 h-9 rounded-full items-center justify-center text-pink-200 cursor-pointer hidden" title="Tùy chỉnh lời chúc & ảnh">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="3"></circle>
                     <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -735,7 +735,7 @@
     <!-- ================================================================
          BOTTOM QUICK NAVIGATION BAR (4 STAGES)
     ================================================================ -->
-    <nav id="quick-nav" aria-label="Chuyển nhanh giai đoạn">
+    <nav id="quick-nav" aria-label="Chuyển nhanh giai đoạn" class="hidden" style="display: none;">
         <button class="nav-step-btn active" data-stage="1">1. Khởi đầu</button>
         <button class="nav-step-btn" data-stage="2">2. Bánh kem</button>
         <button class="nav-step-btn" data-stage="3">3. Quả cầu 3D</button>
@@ -845,8 +845,8 @@
         const config = {
             name: 'Bé Hồng Hân',
             birthdate: '10/12/2007',
-            letterTitle: 'Gửi Bé Hồng Hân tuổi 19 rực rỡ ✨',
-            letterBody: 'Chúc mừng sinh nhật tuổi 19 thật ngọt ngào của Bé Hồng Hân (10/12/2007)!\n\nChúc cô gái xinh đẹp của anh luôn giữ mãi nụ cười dịu dàng, trái tim bình yên và thật nhiều may mắn trên hành trình phía trước. Mong rằng mỗi ngày trôi qua đối với em đều lấp lánh niềm vui, được yêu thương thật nhiều và chạm tới mọi ước mơ mà em ấp ủ. Anh cũng mong rằng em sẽ luôn luôn hạnh phúc với những quyết định của bản thân. Cảm ơn em đã xuất hiện trong cuộc đời anh và yêu thương anh vô điều kiện khiến cho cuộc sống tẻ nhạt của anh có thêm nhiều màu sắc mới. Anh chúc em có được tất cả những gì em mong ước nha.\n\nHappy 19th Birthday, Bé Hồng Hân! 💖✨'
+            letterTitle: 'Gửi Đến Bé Hồng Hân ✨',
+            letterBody: 'Chúc cô gái xinh đẹp của anh luôn giữ mãi nụ cười dịu dàng, trái tim bình yên và thật nhiều may mắn trên hành trình phía trước. Mong rằng mỗi ngày trôi qua đối với em đều lấp lánh niềm vui, được yêu thương thật nhiều và chạm tới mọi ước mơ mà em ấp ủ. Anh cũng mong rằng em sẽ luôn luôn hạnh phúc với những quyết định của bản thân. Cảm ơn em đã xuất hiện trong cuộc đời anh và yêu thương anh vô điều kiện khiến cho cuộc sống tẻ nhạt của anh có thêm nhiều màu sắc mới. Anh chúc em có được tất cả những gì em mong ước nha.\n\nHappy 19th Birthday, Bé Hồng Hân! 💖✨'
         };
 
         // Photo library entries: { src, img, loaded, isFallback, label }
@@ -1390,27 +1390,46 @@
         const particles = [];
         const PARTICLE_COUNT = isMobile ? 1500 : 2400;
 
+        function getHeartPoint(t, scaleFactor) {
+            const hx = 16 * Math.pow(Math.sin(t), 3);
+            const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            return {
+                x: hx * scaleFactor,
+                y: hy * scaleFactor
+            };
+        }
+
         function initParticles() {
             particles.length = 0;
-            const maxR = Math.min(W, H) * 0.44;
+            const heartScale = Math.min(W, H) * 0.0255;
+            const centerYOffset = -H * 0.045;
             for (let i = 0; i < PARTICLE_COUNT; i++) {
                 const angle = Math.random() * Math.PI * 2;
-                const dist = Math.pow(Math.random(), 0.65) * maxR + 18;
+                // Concentrate more particles along the heart outline with a soft starry interior
+                const shellBias = Math.random() < 0.55
+                    ? (0.78 + Math.random() * 0.26)
+                    : Math.pow(Math.random(), 0.52) * 0.96;
+                const pt = getHeartPoint(angle, heartScale * shellBias);
+                const jitterX = (Math.random() - 0.5) * 14 * (1.15 - shellBias * 0.5);
+                const jitterY = (Math.random() - 0.5) * 14 * (1.15 - shellBias * 0.5);
+
                 const isGold = Math.random() < 0.16;
                 const sr = isGold ? 255 : 255;
                 const sg = isGold ? 215 : Math.floor(110 + Math.random() * 95);
                 const sb = isGold ? 140 : Math.floor(165 + Math.random() * 65);
 
                 particles.push({
-                    x: W / 2 + Math.cos(angle) * dist,
-                    y: H / 2 + Math.sin(angle) * dist,
+                    x: W / 2 + pt.x + jitterX,
+                    y: H / 2 + centerYOffset + pt.y + jitterY,
                     tx: W / 2,
                     ty: H / 2,
                     vx: 0,
                     vy: 0,
                     angle,
-                    dist,
-                    orbitSpeed: (0.25 + Math.random() * 0.75) * (maxR / (dist + 40)),
+                    dist: shellBias,
+                    jitterX,
+                    jitterY,
+                    orbitSpeed: (0.28 + Math.random() * 0.55) * (0.65 + (1 - shellBias) * 0.5),
                     size: 1.1 + Math.random() * 1.9,
                     alpha: 0.45 + Math.random() * 0.55,
                     phase: Math.random() * Math.PI * 2,
@@ -2048,17 +2067,20 @@
 
                 holdProgressCircle.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - holdProgress);
 
-                const speedBoost = 1 + holdProgress * 5.2;
-                const pullIn = 1 - holdProgress * 0.25;
+                const speedBoost = 1 + holdProgress * 4.5;
+                const beat = 1 + Math.sin(totalTime * 3.2) * 0.035 + holdProgress * 0.08;
+                const pullIn = (1 - holdProgress * 0.22) * beat;
+                const heartScale = Math.min(W, H) * 0.0255 * pullIn;
+                const centerYOffset = -H * 0.045;
 
                 ctx.save();
                 ctx.globalCompositeOperation = 'lighter';
                 for (let i = 0; i < particles.length; i++) {
                     const p = particles[i];
                     p.angle += p.orbitSpeed * dt * speedBoost;
-                    const r = p.dist * pullIn;
-                    p.x = W / 2 + Math.cos(p.angle) * r;
-                    p.y = H / 2 + Math.sin(p.angle) * r * 0.86;
+                    const pt = getHeartPoint(p.angle, heartScale * p.dist);
+                    p.x = W / 2 + pt.x + p.jitterX * pullIn;
+                    p.y = H / 2 + centerYOffset + pt.y + p.jitterY * pullIn;
 
                     const shimmer = 0.65 + 0.35 * Math.sin(totalTime * 4 + p.phase);
                     ctx.fillStyle = `rgba(${p.sr}, ${p.sg}, ${p.sb}, ${p.alpha * shimmer})`;
